@@ -1,0 +1,28 @@
+- PASS: GET / status
+- PASS: GET /healthz status
+- PASS: GET /books status
+- PASS: GET /search status
+- PASS: GET /about status
+- PASS: GET /names status
+- PASS: GET /book/10 status
+- PASS: GET /read/10/1 status
+- PASS: GET /verse/10/1/1 status
+- PASS: GET /SVDONG/books_list status
+- PASS: GET /SVDONG/chapter?book_number=10&chapter=1 status
+- PASS: GET /SVDONG/search_ui?q=%D9%8A%D9%87%D9%88%D9%87 status
+- PASS: health json
+- PASS: home branding
+- PASS: search modes UI
+- PASS: search all list
+- PASS: bible order sorted
+- PASS: chapter verse links
+- PASS: chapter selection controls
+- PASS: verse page ref
+- PASS: reference redirect
+- PASS: env db override
+- PASS: railway json exists
+- PASS: procfile exists
+- PASS: env example exists
+- PASS: gunicorn still running
+- PASS: gunicorn no import crash
+TOTAL=27

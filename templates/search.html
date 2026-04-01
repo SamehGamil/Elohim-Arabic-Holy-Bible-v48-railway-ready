@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block title %}البحث{% endblock %}
+{% block content %}
+<section class="search-shell">
+  <div class="panel search-panel search-panel-main polished-search-panel">
+    <div class="search-panel-head compact-head">
+      <div>
+        <p class="eyebrow">ابحث واقرأ بنفسك</p>
+        <h1>ابحث في النص بكلمة أو عبارة أو مرجع مباشر</h1>
+        <p class="lead small search-lead">أدخل ما تريد مباشرة لتراجع النص المنقّح بنفسك، مثل <strong>إِيلْوهِيمُ</strong> أو <strong>يَهْوَهْ</strong> أو <strong>تك ١:١</strong> أو <strong>يو ٣:١٦</strong>.</p>
+      </div>
+      <div class="search-mini-note search-mini-note-clean">
+        <strong>بحث هادئ ومباشر</strong>
+        <span>ابدأ بالكلمة أو المرجع، ثم ضيّق النتائج فقط عند الحاجة.</span>
+      </div>
+    </div>
+
+    <form id="searchForm" class="search-form-refined" action="{{ url_for('search_ui') }}" method="get" data-reference-search="true">
+      <div class="search-bar-row streamlined-search-row">
+        <label class="field field-grow search-input-wrap">
+          <span class="sr-only">الكلمة أو العبارة أو المرجع</span>
+          <input id="searchInput" type="search" name="q" value="{{ q }}" placeholder="اكتب الكلمة أو العبارة أو المرجع هنا" autocomplete="off" enterkeyhint="search" aria-describedby="searchExamples">
+        </label>
+        <button class="button primary search-submit" type="submit">بحث</button>
+      </div>
+
+      <p id="searchExamples" class="inline-hint no-top-gap">أمثلة سريعة: إِيلْوهِيمُ · يَهْوَهْ · محبة · تك ١:١ · يو ٣:١٦</p>
+
+      <div class="quick-tags polished-quick-tags" aria-label="اقتراحات سريعة">
+        <button type="button" class="tag-button quick-tag" data-term="إِيلْوهِيمُ">إِيلْوهِيمُ</button>
+        <button type="button" class="tag-button quick-tag" data-term="يَهْوَهْ">يَهْوَهْ</button>
+        <button type="button" class="tag-button quick-tag" data-term="محبة">محبة</button>
+        <button type="button" class="tag-button quick-tag" data-term="رحمة">رحمة</button>
+        <button type="button" class="tag-button quick-tag" data-term="نور">نور</button>
+        <button type="button" class="tag-button quick-tag" data-term="خلاص">خلاص</button>
+      </div>
+
+      <div class="search-tools-grid simplified-tools-grid polished-tools-grid enhanced-tools-grid">
+        <section class="search-tool-card search-tool-card-primary search-tool-card-wide">
+          <div class="search-tool-head">
+            <h2>نطاق البحث</h2>
+            <p>اتركه على الوضع الافتراضي ما لم ترغب في التضييق.</p>
+          </div>
+          <div class="scope-pills scope-pills-grid scope-pills-fluid" role="radiogroup" aria-label="نطاق البحث">
+            <label class="scope-pill"><input type="radio" name="scope" value="all" {% if scope == 'all' %}checked{% endif %}><span>الكتاب كله</span></label>
+            <label class="scope-pill"><input type="radio" name="scope" value="old" {% if scope == 'old' %}checked{% endif %}><span>العهد القديم</span></label>
+            <label class="scope-pill"><input type="radio" name="scope" value="new" {% if scope == 'new' %}checked{% endif %}><span>العهد الجديد</span></label>
+            <label class="scope-pill"><input type="radio" name="scope" value="book" {% if scope == 'book' %}checked{% endif %}><span>سفر محدد</span></label>
+          </div>
+        </section>
+
+        <section class="search-tool-card search-tool-card-secondary match-mode-card">
+          <div class="search-tool-head">
+            <h2>طريقة المطابقة</h2>
+            <p>اختر بين التطابق الدقيق أو الجزئي أو عرض الجميع.</p>
+          </div>
+          <div class="scope-pills mode-pills" role="radiogroup" aria-label="طريقة المطابقة">
+            <label class="scope-pill mode-pill"><input type="radio" name="match_mode" value="exact" {% if match_mode == 'exact' %}checked{% endif %}><span>مطابقة دقيقة</span></label>
+            <label class="scope-pill mode-pill"><input type="radio" name="match_mode" value="partial" {% if match_mode == 'partial' %}checked{% endif %}><span>مطابقة جزئية</span></label>
+            <label class="scope-pill mode-pill"><input type="radio" name="match_mode" value="all" {% if match_mode == 'all' %}checked{% endif %}><span>كل النتائج</span></label>
+          </div>
+        </section>
+
+        <section class="search-tool-card search-tool-card-secondary" id="bookField" {% if scope != 'book' %}hidden{% endif %}>
+          <div class="search-tool-head">
+            <h2>السفر المحدد</h2>
+            <p>اختر السفر فقط إذا أردت تضييق البحث داخله.</p>
+          </div>
+          <label class="field">
+            <span class="sr-only">اختر السفر</span>
+            <select name="book" id="bookSelect">
+              <option value="">اختر السفر من القائمة</option>
+              {% for book in books %}
+              <option value="{{ book.book_number }}" {% if book_number == book.book_number %}selected{% endif %}>{{ book.long_name }}</option>
+              {% endfor %}
+            </select>
+          </label>
+        </section>
+      </div>
+
+      {% if current_book %}<input type="hidden" name="current_book" value="{{ current_book }}">{% endif %}
+
+      <div class="search-actions-row polished-actions-row">
+        <div class="search-helper-note">يمكنك أيضًا كتابة المرجع مباشرة دون اختيار أي نطاق.</div>
+        <a class="button subtle button-inline" href="{{ url_for('search_ui') }}">مسح</a>
+      </div>
+    </form>
+  </div>
+
+  {% if search_error %}
+  <div class="panel result-summary empty" role="alert">
+    <strong>{{ search_error }}</strong>
+  </div>
+  {% endif %}
+
+  {% if q and not search_error %}
+    {% if results %}
+    <div class="panel results-panel">
+      <div class="results-headline {% if search_mode == 'partial' %}partial-mode{% elif search_mode == 'all' %}all-mode{% else %}exact-mode{% endif %}" aria-live="polite">
+        <div>
+          <strong>
+            {{ to_eastern_digits(total_count) }} نتيجة لعبارة <span>{{ q }}</span>
+          </strong>
+          <p>
+            {% if scope == 'old' %}
+            ضمن العهد القديم.
+            {% elif scope == 'new' %}
+            ضمن العهد الجديد.
+            {% elif scope == 'book' and selected_book %}
+            ضمن سفر {{ selected_book.long_name }}.
+            {% else %}
+            ضمن الكتاب كله.
+            {% endif %}
+          </p>
+        </div>
+        <span class="tag-pill">{% if search_mode == 'partial' %}مطابقة جزئية فقط{% elif search_mode == 'all' %}كل النتائج{% else %}مطابقة دقيقة فقط{% endif %}</span>
+      </div>
+
+      <div class="result-list refined-results">
+        {% for item in results %}
+        <article class="result-card panel result-card-refined">
+          <div class="result-head">
+            <div>
+              <span class="tag-pill">{{ item.testament_label }}</span>
+              <h2>{{ item.long_name }} — الإصحاح {{ item.chapter_e }} : الآية {{ item.verse_e }}</h2>
+            </div>
+            <div class="result-links-group">
+              <a class="text-link" href="{{ url_for('chapter', book_number=item.book_number, chapter=item.chapter) }}#v{{ item.verse }}">افتح موضع الآية</a>
+              <a class="text-link" href="{{ url_for('verse_view', book_number=item.book_number, chapter=item.chapter, verse=item.verse) }}">الآية منفردة</a>
+            </div>
+          </div>
+
+          <div class="verse-stack compact-context">
+            {% if item.prev_text %}
+            <div class="context-block subdued-context">
+              <span class="context-label">قبلها {{ item.prev_verse_e }}</span>
+              <p>{{ item.prev_text }}</p>
+            </div>
+            {% endif %}
+
+            <div class="focus-verse focus-verse-strong">
+              <span class="context-label">الآية المطابقة {{ item.verse_e }}</span>
+              <p class="focus-text search-match-text">{{ item.text_html|safe }}</p>
+            </div>
+
+            {% if item.next_text %}
+            <div class="context-block subdued-context">
+              <span class="context-label">بعدها {{ item.next_verse_e }}</span>
+              <p>{{ item.next_text }}</p>
+            </div>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <div class="panel empty-search-state">
+      <strong>لم تظهر نتائج لعبارة {{ q }}</strong>
+      <p>جرّب كلمة أبسط، أو بدّل إلى المطابقة الجزئية أو كل النتائج، أو أدخل مرجعًا مباشرًا مثل <strong>يو ٣:١٦</strong>.</p>
+      <div class="quick-tags">
+        <button type="button" class="tag-button quick-tag" data-term="يَهْوَهْ">يَهْوَهْ</button>
+        <button type="button" class="tag-button quick-tag" data-term="رحمة">رحمة</button>
+        <button type="button" class="tag-button quick-tag" data-term="نور">نور</button>
+      </div>
+    </div>
+    {% endif %}
+  {% else %}
+    <div class="panel search-guidance-grid compact-guidance">
+      <section class="search-guidance-card">
+        <h2>بحث مباشر</h2>
+        <p>اكتب الكلمة واضغط بحث. لا تحتاج غالبًا إلى أي إعدادات إضافية.</p>
+      </section>
+      <section class="search-guidance-card">
+        <h2>مرجع كتابي</h2>
+        <p>يمكنك فتح أي مرجع مباشرة مثل <strong>تك ١:١</strong> أو <strong>يو ٣:١٦</strong>.</p>
+      </section>
+      <section class="search-guidance-card">
+        <h2>تضييق اختياري</h2>
+        <p>إذا كثرت النتائج، اختر العهد أو سفرًا محددًا فقط.</p>
+      </section>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ translation_name() }} — الكتاب المقدس العربي{% endblock %}</title>
+  <meta name="description" content="{{ translation_name() }}: قراءة عربية منقّحة تُبرز إِيلْوهِيمُ ويَهْوَهْ كما يقدّمهما النص، داخل تجربة قراءة وبحث هادئة وواضحة.">
+  <meta name="theme-color" content="#f6efe3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="wrap header-card">
+        <a class="brand" href="{{ url_for('home') }}" aria-label="العودة إلى الرئيسية">
+          <span class="brand-mark">✦</span>
+          <span>
+            <strong>{{ translation_name() }}</strong>
+            <small>قراءة عربية منقّحة تُبرز إِيلْوهِيمُ ويَهْوَهْ</small>
+          </span>
+        </a>
+        <nav class="main-nav" aria-label="التنقل الرئيسي">
+          <a href="{{ url_for('home') }}">الرئيسية</a>
+          <a href="{{ url_for('about_translation') }}">عن الترجمة</a>
+          <a href="{{ url_for('names_meaning') }}">الأسماء</a>
+          <a href="{{ url_for('books_list') }}">الأسفار</a>
+          <a href="{{ url_for('search_ui') }}">البحث</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap main-content">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-card">
+        <p class="footer-title">{{ translation_name() }}</p>
+        <p>قراءة عربية منقّحة تُميّز بين <strong>إِيلْوهِيمُ</strong> و<strong>يَهْوَهْ</strong> بحسب النص، وتقدّم القراءة والبحث والمشاركة داخل واجهة عربية هادئة.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

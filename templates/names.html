@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}الأسماء في الترجمة{% endblock %}
+{% block content %}
+<section class="page-intro panel narrow">
+  <div class="breadcrumb"><a href="{{ url_for('home') }}">الرئيسية</a><span>/</span><span>الأسماء في الترجمة</span></div>
+  <p class="eyebrow">إِيلْوهِيمُ ويَهْوَهْ</p>
+  <h1>لماذا يميّز هذا المشروع بين <span class="name-accent">إِيلْوهِيمُ</span> و<span class="name-accent">يَهْوَهْ</span>؟</h1>
+  <p class="lead small">الغاية هنا ليست الإكثار من الجدل، بل ردّ القارئ إلى النص نفسه. لذلك يحافظ المشروع على الاسم واللقب كما يردان في الترجمة، ثم يعرض مواضع واضحة للمراجعة.</p>
+</section>
+
+<section class="panel name-section" id="elohim-section">
+  <div class="section-head simple-head">
+    <div>
+      <p class="eyebrow">أولًا</p>
+      <h2>ما معنى <span class="name-accent">إِيلْوهِيمُ</span> في هذه الترجمة؟</h2>
+    </div>
+  </div>
+  <p class="lead small">في هذا المشروع يُستَخدم <strong>إِيلْوهِيمُ</strong> لترجمة اللفظ الذي يرد في مواضع كثيرة من النص العبري للدلالة على الإله في السياق الكتابي. أهميته أنه يمنع ذوبان الفروق النصية داخل لفظ عام واحد، ويُبقي القارئ قريبًا من البنية الأصلية للنص.</p>
+  <div class="note-box">
+    <strong>لماذا هذا مهم؟</strong>
+    <p>لأن القارئ العربي حين يرى <strong>إِيلْوهِيمُ</strong> يدرك أن الترجمة لا تستبدل الاسم أو اللقب بصيغة لاحقة خارجة عن هذا الاختيار النصي، بل تحاول نقل ما في الأصل بأقصى قدر من الوضوح.</p>
+  </div>
+  <div class="proof-list">
+    {% for item in elohim_refs %}
+    <article class="proof-card">
+      <div class="proof-head">
+        <strong>{{ item.reference }}</strong>
+        <a class="text-link" href="{{ url_for('verse_view', book_number=item.book_number, chapter=item.chapter, verse=item.verse) }}">افتح الآية</a>
+      </div>
+      <p>{{ item.text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel name-section" id="yahweh-section">
+  <div class="section-head simple-head">
+    <div>
+      <p class="eyebrow">ثانيًا</p>
+      <h2>ما معنى <span class="name-accent">يَهْوَهْ</span> ولماذا يُحفَظ هنا؟</h2>
+    </div>
+  </div>
+  <p class="lead small">في هذه الترجمة يُقدَّم <strong>يَهْوَهْ</strong> بوصفه الاسم الخاص الذي يبرزه النص نفسه، لا مجرد لقب عام. لذلك يُحفَظ واضحًا بدل استبداله باسم آخر. وقد ورد اسم <strong>يَهْوَهْ</strong> في نص هذه الترجمة <strong>{{ to_eastern_digits(stats.yahweh_mentions) }}</strong> مرة.</p>
+  <div class="note-box">
+    <strong>الخلاصة العملية للقارئ</strong>
+    <p>إذا أردت أن تفهم النص بدقة، فارجع إلى الاسم الذي يعرضه النص ذاته. هذا المشروع لا يطالبك بكثرة المصطلحات، بل يطلب منك شيئًا واحدًا: اقرأ المواضع بنفسك، واسمح للنص أن يعرّف نفسه.</p>
+  </div>
+  <div class="proof-list">
+    {% for item in yahweh_refs %}
+    <article class="proof-card">
+      <div class="proof-head">
+        <strong>{{ item.reference }}</strong>
+        <a class="text-link" href="{{ url_for('verse_view', book_number=item.book_number, chapter=item.chapter, verse=item.verse) }}">افتح الآية</a>
+      </div>
+      <p>{{ item.text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="note-box warm-note">
+    <strong>وماذا عن الأسماء الأخرى؟</strong>
+    <p>يقدّم النص نفسه تحذيرًا من إدخال أسماء آلهة أخرى في موضع العبادة أو القسم. لذلك يفضّل هذا المشروع الحفاظ على الاسم الكتابي كما يرد في الترجمة، بدل استبداله بتسمية أخرى.</p>
+  </div>
+</section>
+{% endblock %}

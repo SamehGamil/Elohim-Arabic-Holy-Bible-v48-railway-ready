@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ book.long_name }} — الإصحاح {{ to_eastern_digits(chapter) }}{% endblock %}
+{% block content %}
+<section class="reader-layout">
+  <div class="page-intro panel">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}">الرئيسية</a><span>/</span><a href="{{ url_for('books_list') }}">الأسفار</a><span>/</span><a href="{{ url_for('chapters', book_number=book.book_number) }}">{{ book.long_name }}</a><span>/</span><span>الإصحاح {{ to_eastern_digits(chapter) }}</span></div>
+    <div class="reader-head">
+      <div>
+        <p class="eyebrow">ترجمة عربية منقّحة</p>
+        <h1>{{ book.long_name }} — الإصحاح {{ to_eastern_digits(chapter) }}</h1>
+        <p>اقرأ بهدوء، وافتح الآية منفردة من رقمها، أو حدّد عدة آيات لنسخها مع المرجع.</p>
+      </div>
+      <div class="inline-actions">
+        <a class="button secondary" href="{{ url_for('chapters', book_number=book.book_number) }}">كل الإصحاحات</a>
+        <a class="button subtle" href="{{ url_for('search_ui') }}?scope=current&current_book={{ book.book_number }}">ابحث في هذا السفر</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="chapter-strip panel" aria-label="التنقل بين الإصحاحات">
+    {% for i in range(1, max_chapter + 1) %}
+      <a class="chapter-pill {% if i == chapter %}active{% endif %}" href="{{ url_for('chapter', book_number=book.book_number, chapter=i) }}">{{ to_eastern_digits(i) }}</a>
+    {% endfor %}
+  </nav>
+
+  <section class="reader-toolbar panel" aria-label="أدوات مشاركة الآيات">
+    <div>
+      <p class="eyebrow">مشاركة ونسخ</p>
+      <h2>نسخ ومشاركة الآيات</h2>
+      <p class="toolbar-note">افتح الآية من رقمها، أو حدّد أكثر من آية ثم انسخها أو شاركها مع المرجع.</p>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="button subtle" id="selectAllVerses">تحديد الكل</button>
+      <button type="button" class="button secondary" id="clearSelectedVerses" disabled>إلغاء التحديد</button>
+      <button type="button" class="button primary" id="copySelectedVerses" disabled>نسخ المحدد</button>
+      <button type="button" class="button secondary" id="shareSelectedVerses" disabled>مشاركة</button>
+    </div>
+    <div class="selection-summary" id="selectionSummary" aria-live="polite">لم يتم تحديد أي آية بعد.</div>
+  </section>
+
+  <article class="reader-card panel verse-collection verse-collection-v47"
+           data-book-name="{{ book.long_name }}"
+           data-book-number="{{ book.book_number }}"
+           data-chapter="{{ chapter }}"
+           data-chapter-reference="{{ chapter_reference }}">
+    <div class="chapter-flow chapter-flow-v47" aria-label="نص الإصحاح">
+      <p class="chapter-stream" dir="rtl">
+      {% for row in rows %}
+        <span class="verse-inline" id="v{{ row.verse }}"
+              data-verse-row
+              data-book-name="{{ book.long_name }}"
+              data-book-number="{{ book.book_number }}"
+              data-chapter="{{ row.chapter }}"
+              data-verse="{{ row.verse }}"
+              data-reference="{{ verse_reference_label(book.long_name, row.chapter, row.verse) }}"
+              data-text="{{ display_text(row.text)|e }}">
+          <span class="verse-inline-tools" aria-label="أدوات الآية {{ to_eastern_digits(row.verse) }}">
+            <a class="verse-inline-number" href="{{ url_for('verse_view', book_number=book.book_number, chapter=row.chapter, verse=row.verse) }}" aria-label="افتح {{ verse_reference_label(book.long_name, row.chapter, row.verse) }} منفردة">{{ to_eastern_digits(row.verse) }}</a>
+            <button type="button" class="verse-inline-select" data-verse-select aria-pressed="false" aria-label="تحديد الآية {{ to_eastern_digits(row.verse) }} للنسخ أو المشاركة">
+              <span aria-hidden="true">✓</span>
+            </button>
+          </span>
+          <span class="verse-inline-text">{{ display_text(row.text) }}</span>
+        </span>
+      {% endfor %}
+      </p>
+    </div>
+  </article>
+
+  <div class="reader-bottom">
+    {% if chapter > 1 %}
+    <a class="button secondary" href="{{ url_for('chapter', book_number=book.book_number, chapter=chapter-1) }}">الإصحاح السابق</a>
+    {% else %}
+    <span></span>
+    {% endif %}
+    {% if chapter < max_chapter %}
+    <a class="button primary" href="{{ url_for('chapter', book_number=book.book_number, chapter=chapter+1) }}">الإصحاح التالي</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

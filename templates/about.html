@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}عن الترجمة{% endblock %}
+{% block content %}
+<section class="page-intro panel narrow">
+  <div class="breadcrumb"><a href="{{ url_for('home') }}">الرئيسية</a><span>/</span><span>عن الترجمة</span></div>
+  <p class="eyebrow">{{ translation_name() }}</p>
+  <h1>ترجمة عربية منقّحة تُعيد الأسماء إلى وضوحها النصي</h1>
+  <p class="lead small">هذا المشروع لا يطيل الشرح داخل صفحات القراءة نفسها؛ لكنه يوضّح هنا فكرته الأساسية: الحفاظ على الأسماء الكتابية كما يراها النص، وخاصة <strong>إِيلْوهِيمُ</strong> و<strong>يَهْوَهْ</strong>.</p>
+</section>
+
+<section class="grid two info-grid">
+  <article class="panel compact-feature-card">
+    <p class="eyebrow">الفكرة</p>
+    <h2>الاسم جزء من المعنى</h2>
+    <p>حين تُدمَج الألقاب والأسماء المختلفة في لفظ واحد، يفقد القارئ العربي تمييزات مهمّة موجودة في النص. لذلك تحافظ هذه الترجمة على الفرق بين اللقب الإلهي والاسم الخاص.</p>
+  </article>
+  <article class="panel compact-feature-card">
+    <p class="eyebrow">الهدف</p>
+    <h2>قراءة أوضح لا واجهة أكثر ضجيجًا</h2>
+    <p>صُمّم الموقع ليبقى بسيطًا: اقرأ، وابحث، وافتح المرجع، ثم ارجع إلى صفحات الشرح عند الحاجة فقط.</p>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="section-head simple-head">
+    <div>
+      <p class="eyebrow">شواهد أساسية من الترجمة</p>
+      <h2>مواضع تبيّن فلسفة هذا المشروع</h2>
+    </div>
+  </div>
+  <div class="proof-list">
+    {% for item in proofs %}
+    <article class="proof-card">
+      <div class="proof-head">
+        <strong>{{ item.reference }}</strong>
+        <a class="text-link" href="{{ url_for('verse_view', book_number=item.book_number, chapter=item.chapter, verse=item.verse) }}">افتح الآية</a>
+      </div>
+      <p>{{ item.text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel concise-project-panel">
+  <div class="section-head simple-head">
+    <div>
+      <p class="eyebrow">اسم المشروع</p>
+      <h2>{{ translation_name() }}</h2>
+    </div>
+  </div>
+  <p class="lead small">جاء الاسم من {{ project_verse.reference }}: </p>
+  <blockquote class="project-quote">{{ project_verse.text }}</blockquote>
+  <div class="mini-stats">
+    <span class="mini-point">يَهْوَهْ: {{ to_eastern_digits(stats.yahweh_mentions) }} ذكرًا في النص</span>
+    <span class="mini-point">إِيلْوهِيمُ: {{ to_eastern_digits(stats.elohim_mentions) }} ذكرًا في النص</span>
+  </div>
+</section>
+{% endblock %}

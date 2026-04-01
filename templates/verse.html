@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ reference }}{% endblock %}
+{% block content %}
+<section class="single-verse-layout">
+  <div class="page-intro panel compact-page-intro">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}">الرئيسية</a><span>/</span><a href="{{ url_for('books_list') }}">الأسفار</a><span>/</span><a href="{{ url_for('chapters', book_number=book.book_number) }}">{{ book.long_name }}</a><span>/</span><a href="{{ url_for('chapter', book_number=book.book_number, chapter=chapter) }}">الإصحاح {{ to_eastern_digits(chapter) }}</a><span>/</span><span>{{ to_eastern_digits(verse) }}</span></div>
+    <p class="eyebrow">آية منفردة للمشاركة</p>
+    <h1>{{ reference }}</h1>
+    <p class="lead small">صفحة مستقلة لنسخ الآية أو مشاركتها سريعًا.</p>
+  </div>
+
+  <article class="panel single-verse-card" data-share-text="{{ share_text|e }}" data-reference="{{ reference }}" data-verse-number="{{ to_eastern_digits(verse) }}" data-verse-text="{{ display_text(verse_row.text)|e }}">
+    <div class="single-verse-ref">{{ reference }}</div>
+    <p class="single-verse-text">{{ display_text(verse_row.text) }}</p>
+    <div class="inline-actions single-verse-actions">
+      <button type="button" class="button primary" data-copy-single-verse="true">نسخ الآية</button>
+      <button type="button" class="button secondary" data-share-text="{{ share_text|e }}">مشاركة</button>
+      <a class="button subtle" href="{{ url_for('chapter', book_number=book.book_number, chapter=chapter) }}#v{{ verse }}">الرجوع إلى الإصحاح</a>
+    </div>
+    <div class="copy-status" aria-live="polite"></div>
+  </article>
+</section>
+{% endblock %}

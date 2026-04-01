@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ translation_name() }}{% endblock %}
+{% block content %}
+<section class="hero hero-clean hero-home-minimal">
+  <div class="hero-copy hero-copy-clean">
+    <p class="eyebrow">{{ translation_name() }}</p>
+    <h1>اقرأ النص كما يميّز بين <span class="name-accent">إِيلْوهِيمُ</span> و<span class="name-accent">يَهْوَهْ</span></h1>
+    <p class="lead hero-lead-short">هذه الترجمة تعيد الأسماء الكتابية إلى مواضعها النصية، لتساعد القارئ العربي على فهم المعنى بدقة أكبر والرجوع إلى النص مباشرة بلا تشويش.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="{{ url_for('books_list') }}">ابدأ القراءة</a>
+      <a class="button secondary" href="{{ url_for('search_ui') }}">افتح البحث</a>
+      <a class="button subtle" href="{{ url_for('names_meaning') }}">افهم معنى الأسماء</a>
+      <a class="button subtle" id="continueReadingLink" href="#" hidden>تابع من آخر موضع</a>
+    </div>
+  </div>
+
+  <div class="hero-search panel hero-search-clean compact-idea-card">
+    <p class="panel-eyebrow">فكرة الترجمة</p>
+    <h2>لماذا يهم هذا التمييز؟</h2>
+    <p class="panel-note short-note">لأن الاسم في النص ليس تفصيلًا عابرًا. هذا المشروع يميّز بين <strong>إِيلْوهِيمُ</strong> كلقب إلهي في سياقه، و<strong>يَهْوَهْ</strong> كاسم العهد الخاص، ثم يترك القارئ يراجع المواضع بنفسه في النص كاملًا.</p>
+    <div class="mini-stats">
+      <span class="mini-point">يَهْوَهْ في النص: {{ to_eastern_digits(stats.yahweh_mentions) }}</span>
+      <span class="mini-point">إِيلْوهِيمُ في النص: {{ to_eastern_digits(stats.elohim_mentions) }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="grid two home-feature-grid">
+  <article class="panel compact-feature-card">
+    <p class="eyebrow">معنى إِيلْوهِيمُ</p>
+    <h2>افهم اللقب الإلهي في النص</h2>
+    <p>تعرّف لماذا تستخدم هذه الترجمة <strong>إِيلْوهِيمُ</strong>، وما الذي يضيفه ذلك إلى الفهم العربي الدقيق للنص.</p>
+    <a class="text-link" href="{{ url_for('names_meaning') }}#elohim-section">اقرأ الشرح</a>
+  </article>
+  <article class="panel compact-feature-card">
+    <p class="eyebrow">معنى يَهْوَهْ</p>
+    <h2>الاسم الخاص في آلاف المواضع</h2>
+    <p>شاهد المواضع التي تبرز اسم <strong>يَهْوَهْ</strong> في هذه الترجمة، ولماذا يُحفَظ هنا بوضوح بدل استبداله باسم عام.</p>
+    <a class="text-link" href="{{ url_for('names_meaning') }}#yahweh-section">انتقل إلى الأدلة</a>
+  </article>
+</section>
+
+<section class="panel concise-project-panel">
+  <div class="section-head simple-head">
+    <div>
+      <p class="eyebrow">اسم الترجمة</p>
+      <h2>{{ translation_name() }}</h2>
+    </div>
+  </div>
+  <p class="lead small">اسم هذا المشروع مأخوذ من قول يِّشُوعَ في <strong>{{ project_verse.reference }}</strong>:</p>
+  <blockquote class="project-quote">{{ project_verse.text }}</blockquote>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">بدء سريع</p>
+      <h2>أسفار مقترحة للبدء</h2>
+    </div>
+    <a class="text-link" href="{{ url_for('books_list') }}">عرض جميع الأسفار</a>
+  </div>
+  <div class="book-grid compact">
+    {% for book in quick_books %}
+    <a class="book-card" href="{{ url_for('chapters', book_number=book.book_number) }}">
+      <span class="abbr">{{ book.short_name|replace('1','١')|replace('2','٢')|replace('3','٣') }}</span>
+      <strong>{{ book.long_name }}</strong>
+      <span class="meta">{{ to_eastern_digits(book.chapter_count) }} إصحاح</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

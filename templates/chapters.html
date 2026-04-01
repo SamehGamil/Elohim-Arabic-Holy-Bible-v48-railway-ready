@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ book.long_name }}{% endblock %}
+{% block content %}
+<section class="page-intro panel narrow">
+  <div class="breadcrumb"><a href="{{ url_for('home') }}">الرئيسية</a><span>/</span><a href="{{ url_for('books_list') }}">الأسفار</a><span>/</span><span>{{ book.long_name }}</span></div>
+  <p class="eyebrow">اختيار الإصحاح</p>
+  <h1>{{ book.long_name }}</h1>
+  <p>اختر الإصحاح المطلوب من الشبكة التالية للوصول مباشرة إلى صفحة القراءة، أو افتح البحث داخل هذا السفر فقط.</p>
+  <div class="inline-actions">
+    <a class="button secondary" href="{{ url_for('books_list') }}">العودة إلى الأسفار</a>
+    <a class="button primary" href="{{ url_for('chapter', book_number=book.book_number, chapter=1) }}">ابدأ من الإصحاح {{ to_eastern_digits(1) }}</a>
+    <a class="button subtle" href="{{ url_for('search_ui') }}?scope=book&book={{ book.book_number }}">ابحث داخل هذا السفر</a>
+  </div>
+</section>
+
+<section class="chapter-grid">
+  {% for i in range(1, max_chapter + 1) %}
+  <a class="chapter-chip" href="{{ url_for('chapter', book_number=book.book_number, chapter=i) }}">الإصحاح {{ to_eastern_digits(i) }}</a>
+  {% endfor %}
+</section>
+{% endblock %}

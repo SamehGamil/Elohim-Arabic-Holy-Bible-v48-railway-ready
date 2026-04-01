@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}الأسفار{% endblock %}
+{% block content %}
+<section class="page-intro panel narrow">
+  <div class="breadcrumb"><a href="{{ url_for('home') }}">الرئيسية</a><span>/</span><span>الأسفار</span></div>
+  <p class="eyebrow">فهرس منظم</p>
+  <h1>اختر السفر الذي تريد قراءته</h1>
+  <p>تصفح الأسفار بترتيب واضح، ثم افتح الإصحاح المطلوب مباشرة أو انتقل إلى البحث داخل أي سفر بسهولة.</p>
+  <div class="inline-actions">
+    <a class="button primary" href="#old-testament">العهد القديم</a>
+    <a class="button secondary" href="#new-testament">العهد الجديد</a>
+    <a class="button subtle" href="{{ url_for('search_ui') }}">فتح البحث</a>
+  </div>
+</section>
+
+<section class="panel" id="old-testament">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">العهد القديم</p>
+      <h2>أسفار العهد القديم</h2>
+    </div>
+    <p class="muted-text">{{ to_eastern_digits(old_books|length) }} سفرًا</p>
+  </div>
+  <div class="book-grid">
+    {% for book in old_books %}
+    <a class="book-card" href="{{ url_for('chapters', book_number=book.book_number) }}">
+      <span class="abbr">{{ book.short_name|replace('1','١')|replace('2','٢')|replace('3','٣') }}</span>
+      <strong>{{ book.long_name }}</strong>
+      <span class="meta">{{ to_eastern_digits(book.chapter_count) }} إصحاح</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel" id="new-testament">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">العهد الجديد</p>
+      <h2>أسفار العهد الجديد</h2>
+    </div>
+    <p class="muted-text">{{ to_eastern_digits(new_books|length) }} سفرًا</p>
+  </div>
+  <div class="book-grid">
+    {% for book in new_books %}
+    <a class="book-card" href="{{ url_for('chapters', book_number=book.book_number) }}">
+      <span class="abbr">{{ book.short_name|replace('1','١')|replace('2','٢')|replace('3','٣') }}</span>
+      <strong>{{ book.long_name }}</strong>
+      <span class="meta">{{ to_eastern_digits(book.chapter_count) }} إصحاح</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

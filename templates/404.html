@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}الصفحة غير موجودة{% endblock %}
+{% block content %}
+<section class="panel narrow page-intro">
+  <p class="eyebrow">غير موجود</p>
+  <h1>الصفحة المطلوبة غير موجودة</h1>
+  <p>يمكنك العودة إلى الرئيسية أو فتح فهرس الأسفار أو استخدام صفحة البحث.</p>
+  <div class="inline-actions">
+    <a class="button primary" href="{{ url_for('home') }}">العودة إلى الرئيسية</a>
+    <a class="button secondary" href="{{ url_for('books_list') }}">الأسفار</a>
+    <a class="button subtle" href="{{ url_for('search_ui') }}">البحث</a>
+  </div>
+</section>
+{% endblock %}
